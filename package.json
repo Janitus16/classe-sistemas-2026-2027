@@ -1,0 +1,27 @@
+{
+  "name": "classe-sistemas-2026-2027",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Janitus16/classe-sistemas-2026-2027.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Janitus16/classe-sistemas-2026-2027/issues"
+  },
+  "homepage": "https://github.com/Janitus16/classe-sistemas-2026-2027#readme",
+  "dependencies": {
+    "express": "4.21.2",
+    "morgan": "1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  }
+}
