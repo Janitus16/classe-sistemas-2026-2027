@@ -1,0 +1,33 @@
+[
+    {
+        "type": "Sword",
+        "damage": 50,
+        "range": 1,
+        "weight": 3.5,
+        "durability": 100
+    },
+
+    {
+        "type": "Spear",
+        "damage": 40,
+        "range": 2,
+        "weight": 4.0,
+        "durability": 80
+    },
+
+    {
+        "type": "Ak-47",
+        "damage": 30,
+        "range": 10,
+        "weight": 5.0,
+        "durability": 60
+    },
+
+    {
+        "type": "Bow",
+        "damage": 25,
+        "range": 15,
+        "weight": 2.0,
+        "durability": 50
+    }
+]

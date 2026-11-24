@@ -7,5 +7,6 @@ router.get("/", (req, res) => {
 });
 
 router.use("/characters", require("./characters"));
+router.use("/weapons", require("./weapons"));
 
 module.exports = router; //module.exports, es para exportar el router y poder usarlo en otros archivos
