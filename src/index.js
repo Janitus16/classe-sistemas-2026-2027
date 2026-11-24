@@ -17,7 +17,7 @@ app.use(morgan("dev"));                                         //morgan("dev"),
 app.use(express.urlencoded({ extended: false }));               //express.urlencoded, es para que podamos recibir datos de formularios, extended: false, es para que no se pueda enviar objetos anidados
 app.use(express.json());                                        //express.json, es para que podamos recibir datos en formato json
 
-const path = rquire("path");                                    //path, es un modulo de nodejs que nos permite trabajar con rutas de archivos y directorios
+const path = require("path");                                    //path, es un modulo de nodejs que nos permite trabajar con rutas de archivos y directorios
 app.use(express.static(path.join(__dirname, "public")));        //express.static, es para que podamos servir archivos estaticos, path.join, es para unir rutas de archivos y directorios, __dirname, es una variable de entorno que nos da la ruta del directorio actual
 
 //Auxiliar Class
@@ -27,8 +27,11 @@ const http = require("http");
 const server = http.createServer(app);                          //http.createServer, es para crear un servidor http, app, es el constructor de express
 
 //TODO IO
+app.use(require("./routes/_routes"));
+
 
 //TODO RUTAS DOSTINTAS
+
 
 server.listen(app.get("port"), () => {                          //server.listen, es para que el servidor escuche en el puerto que le pasamos, app.get("port"), es para que nos devuelva el puerto que le pasamos
     const ip = ipHelper.address();
@@ -36,5 +39,6 @@ server.listen(app.get("port"), () => {                          //server.listen,
 
     const url = "http://" + ip + ":" + port + "/";                        //url, es la url que nos devuelve el servidor, ip, es la ip del servidor, port, es el puerto del servidor
 
-    console.log("Servidor trabajando en: " + url);                          //console.log, es para que nos muestre en la consola el puerto en el que esta escuchando el servidor
+    console.log("Servidor trabajando en: " + url);
+    
 })
