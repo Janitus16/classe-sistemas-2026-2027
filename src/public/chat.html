@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="FullScreenObject">
+    <head>
+        <title>Chat en Clase</title>
+        <link rel="stylesheet" href="/styles.css">
+    </head>
+
+    <header></header>
+
+    <body class="FullScreenObject">
+        <div id="LoginContainer" class="LoginContainer">
+            <h2>Login</h2>
+            <p>Username: </p>
+            <input type="text" id="UsernameInput" value="El Primer Usuario"/>
+            <p>Password: </p>
+            <input type="password" id="PasswordInput" value="1234"/>
+            <br/>
+            <button onclick="TryLogin()">Login</button>
+        </div>
+
+        <div id="RoomsContainer" class="RoomsContainer" hidden>
+            <input type="text" id="CreateRoomInput"/>
+            <button id="CreateRoomBt" onclick="CreateRoom()">Create New Room</button>
+            <ul id="RoomsTable"></ul>
+        </div>
+
+        <div id="ChatContainer" class="ChatContainer" hidden>
+            <div id="MessagesContainer" class="MessagesContainer">
+                <div id="MessagesList"></div>
+                <div>
+                    <div class="InputContainer">
+                        <div>Username: </div>
+                        <label id="UsernameLabel"></label>
+                        <div>MessageBox: </div>
+                        <input type="text" id="MessageInput" class="MessageInput"/>
+                        <button onclick="SendMessage()" class="MessageButton">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <footer></footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        // LOGIN
+        var loginContainer = document.getElementById("LoginContainer");
+        var usernameField = document.getElementById("UsernameInput");
+        var passwordField = document.getElementById("PasswordInput");
+
+        // ROOMS
+        var roomsContainer = document.getElementById("RoomsContainer");
+        var createRoomsField = document.getElementById("CreateRoomInput");
+        var roomsTable = document.getElementById("RoomsTable");
+
+        var currentRoom;
+
+        // CHAT
+        var chatContainer = document.getElementById("ChatContainer");
+        var messagesList = document.getElementById("MessagesList");
+        var messageField = document.getElementById("MessageInput");
+        var usernameLabel = document.getElementById("UsernameLabel");
+
+        function TryLogin()
+        {
+            console.log("TRYLOGIN");
+            socket.emit("Request_TryLogin", {
+                username: usernameField.value,
+                password: passwordField.value
+            });
+        }
+
+        socket.on("Response_TryLogin", (loginResponse) => {
+            console.log(loginResponse);
+
+            if (loginResponse.success) {
+                loginContainer.hidden = true;
+                roomsContainer.hidden = false;
+                usernameLabel.textContent = usernameField.value;
+            } else {
+                alert("Login incorrecto");
+            }
+        });
+
+        function CreateRoom()
+        {
+            var roomName = createRoomsField.value;
+            if (!roomName) return;
+            socket.emit("Request_CreateRoomWithName", roomName);
+            createRoomsField.value = "";
+        }
+
+        socket.on("RoomsListUpdate", (rooms) => {
+            roomsTable.innerHTML = "";
+
+            for (const room of rooms) {
+                var listItem = document.createElement("li");
+                var roomBt = document.createElement("button");
+                roomBt.textContent = "Join to room: " + room.name;
+                roomBt.onclick = () => {
+                    socket.emit("Request_TryEnterRoom", room.id);
+                };
+
+                listItem.appendChild(roomBt);
+                roomsTable.appendChild(listItem);
+            }
+        });
+
+        socket.on("Response_TryEnterRoom", (result) => {
+            if (result.error) {
+                console.log("Response_TryEnterRoom Error: " + result.error);
+                return;
+            }
+
+            currentRoom = result.room;
+
+            roomsContainer.hidden = true;
+            chatContainer.hidden = false;
+
+            messagesList.innerHTML = "";
+            CreateMessagesWithData(result.room.messagesList);
+        });
+
+        function CreateMessageWithData(messageData)
+        {
+            var msgParagraph = document.createElement("p");
+            msgParagraph.textContent = messageData.username + ": " + messageData.text;
+
+            if (messageData.username == usernameLabel.textContent)
+                msgParagraph.classList.add("MyMessage");
+            else
+                msgParagraph.classList.add("OtherMessage");
+
+            messagesList.appendChild(msgParagraph);
+        }
+
+        function CreateMessagesWithData(messageDataList)
+        {
+            for (const messageData of messageDataList) {
+                CreateMessageWithData(messageData);
+            }
+        }
+
+        socket.on("ServerMessageToClient", (messageData) => {
+            CreateMessageWithData(messageData);
+        });
+
+        function SendMessage()
+        {
+            if (messageField.value && currentRoom) {
+                var messageData = {
+                    roomId: currentRoom.id,
+                    username: usernameLabel.textContent,
+                    text: messageField.value
+                };
+
+                socket.emit("ClientMessage", messageData);
+                messageField.value = "";
+            }
+        }
+    </script>
+</html>

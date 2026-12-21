@@ -27,10 +27,18 @@ const http = require("http");
 const server = http.createServer(app);                          //http.createServer, es para crear un servidor http, app, es el constructor de express
 
 //TODO IO
+const  { Server } = require("socket.io");                              //socket.io, es un modulo que nos permite trabajar con sockets, Server, es el constructor de socket.io
+const io = new Server(server);                                  //new Server, es para crear un servidor de sockets, server, es el servidor http que creamos antes
+
+app.set("io", io);                                              //app.set, es para guardar una variable en el objeto app, "io", es el nombre de la variable, io, es el valor de la variable
+
+require("./BDDCalls/bddCalls");
+
 app.use(require("./routes/_routes"));
 
 
 //TODO RUTAS DOSTINTAS
+
 
 
 server.listen(app.get("port"), () => {                          //server.listen, es para que el servidor escuche en el puerto que le pasamos, app.get("port"), es para que nos devuelva el puerto que le pasamos

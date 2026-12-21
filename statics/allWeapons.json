@@ -1,0 +1,12 @@
+[
+    {
+        "type": "Sword", 
+        "damage" : 67, 
+        "range" : 1
+    },
+    {
+        "type": "Spear", 
+        "damage" : 76, 
+        "range" : 5
+    }
+]

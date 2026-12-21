@@ -19,7 +19,9 @@
   "homepage": "https://github.com/Janitus16/classe-sistemas-2026-2027#readme",
   "dependencies": {
     "express": "4.21.2",
-    "morgan": "1.10.1"
+    "morgan": "1.10.1",
+    "socket.io": "4.8.1",
+    "mysql": "2.18.1"
   },
   "devDependencies": {
     "nodemon": "3.1.11"
